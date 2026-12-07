@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameDex - Novo Jogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="registrar-jogos.css">
+</head>
+<body>
+    <!-- 1. Imagem de fundo (recortada dentro da borda da TV) -->
+    <img src="assets/assets/unnamed.webp" alt="" class="bg-screen">
+
+    <!-- 2. Borda da TV rosa -->
+    <img src="assets/unnamed.webp" alt="" class="tv-border">
+
+    <!-- 3. Conteúdo principal -->
+    <main class="tv-screen">
+        
+        <!-- Cabeçalho -->
+        <header class="page-header">
+            <h1>Novo Jogo</h1>
+            <a href="menu.html" class="btn-back">&larr; Voltar ao menu</a>
+        </header>
+
+        <!-- Formulário de Cadastro -->
+        <section class="form-container">
+            <form action="#" method="POST" enctype="multipart/form-data" class="game-form">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nome-jogo">Nome do jogo:</label>
+                        <input type="text" id="nome-jogo" name="nome_jogo" placeholder="Exemplo: GTA VI" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genero">Gênero:</label>
+                        <input type="text" id="genero" name="genero" placeholder="Exemplo: Ação-aventura" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="desenvolvedora">Desenvolvedora:</label>
+                        <input type="text" id="desenvolvedora" name="desenvolvedora" placeholder="Exemplo: Rockstar Games" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foto-capa">Foto da capa:</label>
+                        <input type="file" id="foto-capa" name="foto_capa" accept="image/*">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="plataforma">Plataforma:</label>
+                        <input type="text" id="plataforma" name="plataforma" placeholder="Exemplo: PS5 e PC" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trailer">Trailer:</label>
+                        <input type="url" id="trailer" name="trailer" placeholder="Cole a URL do youtube:">
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="sinopse">Sinopse:</label>
+                    <textarea id="sinopse" name="sinopse" rows="4" placeholder="Cole a sinopse aqui (Opcional):"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">CADASTRAR</button>
+
+            </form>
+        </section>
+
+        <!-- Tabela de Jogos Registrados -->
+        <section class="table-section">
+            <h2>Jogos Registrados</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Capa:</th>
+                            <th>Titulo:</th>
+                            <th>Gênero:</th>
+                            <th>Youtube:</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><div class="cover-placeholder">Aqui</div></td>
+                            <td>Aqui:</td>
+                            <td>Aqui:</td>
+                            <td>
+                                <a href="#" target="_blank" class="btn-watch">&#9654; assistir</a>
+                            </td>
+                            <td class="actions-cell">
+                                <button type="button" class="btn-edit">Editar</button>
+                                <button type="button" class="btn-delete" aria-label="Excluir">&#128465;</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</body>
+</html>

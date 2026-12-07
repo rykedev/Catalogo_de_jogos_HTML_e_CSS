@@ -1,0 +1,152 @@
+/* ===== GameDex - Menu Principal ===== */
+
+:root {
+    --vinho: #a30f5b;
+    --rosa-vivo: #ff1f8f;
+    --texto-escuro: #3d0a24;
+    --lima: #c9f03a;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    font-family: 'Fredoka', sans-serif;
+}
+
+/* 1. Fundo rosa texturizado: atrás de tudo, tela cheia */
+.bg-menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 2. Conteúdo central: logo + botões */
+.tv-screen {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 4% 6%;
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+}
+
+.logo-img {
+    display: block;
+    width: clamp(220px, 24vw, 440px);
+    height: auto;
+}
+
+/* Botões */
+.menu-buttons {
+    width: clamp(300px, 28.7vw, 550px);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.btn-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 68px;
+    padding: 0 28px;
+    border: 4px solid var(--vinho);
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 0 var(--vinho);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-pink {
+    background: var(--rosa-vivo);
+    color: #fff;
+}
+
+.btn-lime {
+    background: var(--lima);
+    color: var(--texto-escuro);
+}
+
+.btn-card:hover,
+.btn-card:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 0 var(--vinho);
+    outline: none;
+}
+
+.btn-card:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--vinho);
+}
+
+.btn-card:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+}
+
+/* 3. Borda rosa da TV: por cima de tudo, sem bloquear cliques */
+.tv-border {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 600px) {
+    .tv-screen {
+        gap: 22px;
+        padding: 10% 9%;
+    }
+
+    .menu-buttons {
+        gap: 14px;
+    }
+
+    .btn-card {
+        min-height: 58px;
+        font-size: 17px;
+        border-radius: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-card {
+        transition: none;
+    }
+}

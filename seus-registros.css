@@ -1,0 +1,326 @@
+/* ===== GameDex - Seus Registros ===== */
+
+:root {
+    --vinho: #a30f5b;
+    --vinho-painel: rgba(150, 12, 85, 0.88);
+    --rosa-vivo: #ff2f8e;
+    --lima: #c6ea2f;
+    --lima-painel: #b5d52a;
+    --texto-escuro: #3d0a24;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    position: relative;
+    overflow: hidden;
+    background: #ff1f8f;
+    font-family: 'Fredoka', sans-serif;
+    color: var(--texto-escuro);
+}
+
+/* 1. Fundo rosa/lima texturizado: atrás de tudo */
+.bg-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 2. Borda da TV: por cima de tudo, sem bloquear cliques */
+.tv-border {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* 3. Conteúdo: rola por dentro da moldura da TV */
+.tv-screen {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 5.5% 7.5% 6%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--vinho) transparent;
+}
+
+/* ===== Cabeçalho ===== */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.page-header h1 {
+    color: var(--lima);
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 2px 2px 0 var(--vinho);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-new,
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 24px;
+    border: 3px solid var(--vinho);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.12s ease;
+}
+
+.btn-new {
+    background: var(--vinho);
+    color: #fff;
+}
+
+.btn-back {
+    background: var(--lima);
+    color: var(--texto-escuro);
+}
+
+.btn-new:hover,
+.btn-back:hover,
+.btn-new:focus-visible,
+.btn-back:focus-visible {
+    transform: translateY(-2px);
+}
+
+/* ===== Filtros (painel vinho) ===== */
+.form-container {
+    background: var(--vinho-painel);
+    border-radius: 28px;
+    padding: 20px 26px 22px;
+}
+
+.filter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 26px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--lima);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input[type="text"],
+.form-group select {
+    width: 100%;
+    height: 42px;
+    padding: 0 20px;
+    background-color: var(--lima);
+    color: var(--texto-escuro);
+    border: none;
+    border-radius: 999px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input::placeholder {
+    color: rgba(61, 10, 36, 0.75);
+    opacity: 1;
+}
+
+/* Select com seta própria */
+.form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 44px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%233d0a24' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 18px center;
+}
+
+.form-group input:focus-visible,
+.form-group select:focus-visible {
+    box-shadow: 0 0 0 3px #fff;
+}
+
+/* Botão filtrar */
+.btn-submit {
+    align-self: flex-start;
+    padding: 8px 26px;
+    background: var(--lima);
+    color: var(--texto-escuro);
+    border: 3px solid var(--vinho);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+
+.btn-submit:hover,
+.btn-submit:focus-visible {
+    transform: translateY(-2px);
+}
+
+.btn-submit:active {
+    transform: translateY(1px);
+}
+
+/* ===== Tabela (painel lima) ===== */
+.table-section {
+    background: var(--lima-painel);
+    border-radius: 22px;
+    padding: 18px 24px 22px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 14px;
+}
+
+thead th {
+    padding: 4px 10px 12px;
+    color: var(--texto-escuro);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+tbody td {
+    padding: 10px;
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+/* Capa do jogo (ajuste aqui o tamanho) */
+.game-cover {
+    display: block;
+    width: 48px;
+    height: 64px;
+    margin: 0 auto;
+    object-fit: cover;
+    border: 2px solid var(--vinho);
+    border-radius: 6px;
+}
+
+/* Botões de ação */
+.actions-cell {
+    white-space: nowrap;
+}
+
+.btn-watch,
+.btn-edit,
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 3px;
+    padding: 5px 14px;
+    background: var(--rosa-vivo);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.btn-delete {
+    padding: 5px 9px;
+}
+
+.btn-watch:hover,
+.btn-edit:hover,
+.btn-delete:hover,
+.btn-watch:focus-visible,
+.btn-edit:focus-visible,
+.btn-delete:focus-visible {
+    background: var(--vinho);
+    transform: translateY(-1px);
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 800px) {
+    .tv-screen {
+        padding: 10% 9% 11%;
+        gap: 14px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-submit {
+        align-self: stretch;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-new,
+    .btn-back,
+    .btn-submit,
+    .btn-watch,
+    .btn-edit,
+    .btn-delete {
+        transition: none;
+    }
+}

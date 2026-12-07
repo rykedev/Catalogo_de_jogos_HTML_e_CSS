@@ -1,0 +1,388 @@
+/* ===== GameDex - Novo Jogo ===== */
+
+:root {
+    --vinho: #a30f5b;
+    --vinho-painel: rgba(150, 12, 85, 0.88);
+    --rosa-vivo: #ff2f8e;
+    --lima: #c6ea2f;
+    --lima-painel: #b5d52a;
+    --texto-escuro: #3d0a24;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    position: relative;
+    overflow: hidden;
+    background: #ff1f8f;
+    font-family: 'Fredoka', sans-serif;
+    color: var(--texto-escuro);
+}
+
+/* 1. Fundo rosa/lima texturizado: atrás de tudo */
+.bg-screen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* 2. Borda da TV: por cima de tudo, sem bloquear cliques */
+.tv-border {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 10;
+    pointer-events: none;
+}
+
+/* 3. Conteúdo: rola por dentro da moldura da TV */
+.tv-screen {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    padding: 5.5% 7.5% 6%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--vinho) transparent;
+}
+
+/* ===== Cabeçalho ===== */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.page-header h1 {
+    color: var(--lima);
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 2px 2px 0 var(--vinho);
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    background: var(--lima);
+    color: var(--texto-escuro);
+    border: 3px solid var(--vinho);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.12s ease;
+}
+
+.btn-back:hover,
+.btn-back:focus-visible {
+    transform: translateY(-2px);
+}
+
+/* ===== Formulário (painel vinho) ===== */
+.form-container {
+    background: var(--vinho-painel);
+    border-radius: 28px;
+    padding: 26px 30px;
+}
+
+.game-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 26px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: var(--lima);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input[type="text"],
+.form-group input[type="url"] {
+    width: 100%;
+    height: 46px;
+    padding: 0 20px;
+    background: var(--lima);
+    color: var(--texto-escuro);
+    border: none;
+    border-radius: 999px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-group input::placeholder {
+    color: rgba(61, 10, 36, 0.65);
+    opacity: 1;
+}
+
+.form-group input:focus-visible {
+    box-shadow: 0 0 0 3px #fff;
+}
+
+/* Sinopse (largura total) */
+.full-width {
+    width: 100%;
+}
+
+.form-group textarea {
+    width: 100%;
+    min-height: 110px;
+    padding: 14px 20px;
+    background: var(--lima);
+    color: var(--texto-escuro);
+    border: none;
+    border-radius: 22px;
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.form-group textarea::placeholder {
+    color: rgba(61, 10, 36, 0.65);
+    opacity: 1;
+}
+
+.form-group textarea:focus-visible {
+    box-shadow: 0 0 0 3px #fff;
+}
+
+/* Campo de arquivo */
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 6px 8px;
+    background: var(--lima);
+    color: var(--texto-escuro);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 16px;
+    background: var(--rosa-vivo);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Botão cadastrar */
+.btn-submit {
+    align-self: flex-start;
+    padding: 11px 34px;
+    background: var(--lima);
+    color: var(--texto-escuro);
+    border: 3px solid var(--vinho);
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+}
+
+.btn-submit:hover,
+.btn-submit:focus-visible {
+    transform: translateY(-2px);
+}
+
+.btn-submit:active {
+    transform: translateY(1px);
+}
+
+/* ===== Tabela (painel lima) ===== */
+.table-section {
+    background: var(--lima-painel);
+    border-radius: 24px;
+    padding: 22px 26px 26px;
+}
+
+.table-section h2 {
+    margin-bottom: 14px;
+    color: var(--vinho);
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 700;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: 15px;
+}
+
+thead th {
+    padding: 8px 12px 12px;
+    color: var(--texto-escuro);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+tbody td {
+    padding: 12px;
+    border-top: 2px solid rgba(163, 15, 91, 0.35);
+    font-weight: 600;
+    vertical-align: middle;
+}
+
+/* Capa do jogo (ajuste aqui o tamanho) */
+.cover-placeholder,
+.cover-img {
+    width: 56px;
+    height: 76px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    object-fit: cover;
+    border: 3px solid var(--vinho);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.35);
+    color: var(--texto-escuro);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Logo (reaproveitado, caso use) */
+.dev-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.35);
+    padding: 4px;
+}
+
+/* Botões de ação */
+.actions-cell {
+    white-space: nowrap;
+}
+
+.btn-watch,
+.btn-games,
+.btn-edit,
+.btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 3px;
+    padding: 6px 16px;
+    background: var(--rosa-vivo);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.btn-delete {
+    padding: 6px 10px;
+}
+
+.btn-watch:hover,
+.btn-watch:focus-visible,
+.btn-games:hover,
+.btn-edit:hover,
+.btn-delete:hover,
+.btn-games:focus-visible,
+.btn-edit:focus-visible,
+.btn-delete:focus-visible {
+    background: var(--vinho);
+    transform: translateY(-1px);
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 700px) {
+    .tv-screen {
+        padding: 10% 9% 11%;
+        gap: 16px;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-submit {
+        align-self: stretch;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    .dev-logo {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-back,
+    .btn-submit,
+    .btn-watch,
+    .btn-games,
+    .btn-edit,
+    .btn-delete {
+        transition: none;
+    }
+}

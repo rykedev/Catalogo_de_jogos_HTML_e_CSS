@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameDex - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 1. Fundo de estrelas (recortado dentro da tela) -->
+    <img src="assets/assets/fundo-estrelas.webp" alt="Fundo Estrelas" class="bg-stars">
+
+    <!-- 2. Conteúdo (Logo + Login) -->
+    <main class="tv-screen">
+        <header class="logo-container">
+            <img src="assets/unnamed (5).webp" alt="GameDex Logo" class="logo-img">
+        </header>
+
+        <form action="menu.html" class="login-box">
+            <div class="input-group">
+                <input type="text" placeholder="Insira seu nome de usuário" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" placeholder="Insira sua senha" required>
+            </div>
+
+            <a href="#" class="forgot-password">Esqueceu sua senha?</a>
+            
+            <button type="submit" class="hidden-submit">Entrar</button>
+        </form>
+    </main>
+
+    <!-- 3. Borda da TV (como tag IMG para nunca sumir) -->
+    <img src="assets/unnamed.webp" alt="Borda TV" class="tv-border">
+</body>
+</html>
